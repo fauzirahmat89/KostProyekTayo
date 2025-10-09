@@ -15,10 +15,10 @@ router.get("/LoginAdmin",(req, res) => {
   res.render("login");
 });
 
-router.get("/form", async (req, res) => {
+router.get("/penyewa", async (req, res) => {
   try {
     const penyewas = await Penyewa.find();
-    res.render('admin/formPengisianJadwal', { title: 'Daftar Penyewa', penyewas });
+    res.render('admin/penyewa', { title: 'Daftar Penyewa', penyewas, csrfToken: req.csrfToken()   });
   } catch (err) {
     res.status(500).send(err.message);
   }
@@ -26,6 +26,16 @@ router.get("/form", async (req, res) => {
 
 router.get('/getFormTambahPenyewa', (req, res) => {
   res.render('admin/tambahPenyewa', { title: 'Tambah Penyewa' });
+});
+
+router.get('/getFormEditPenyewa', async (req, res) => {
+  let id = req.query.id;
+  try {
+    const penyewa = await Penyewa.findById(id)
+    res.render('admin/editPenyewa', { title: 'Edit Penyewa', penyewa: penyewa});
+  } catch (error) {
+    
+  }
 });
 
 module.exports = router;

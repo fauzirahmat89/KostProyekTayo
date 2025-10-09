@@ -194,6 +194,20 @@
     .hidden {
       display: none;
     }
+    .btn-logout {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, #ff1744, #ff5252);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-logout:hover {
+    background: linear-gradient(90deg, #ff5252, #ff1744);
+    transform: scale(1.05);
+  }
   </style>
 </head>
 <body>
@@ -201,8 +215,13 @@
   <nav>
     <h1>Sewa Management</h1>
     <ul>
-      <li><a href="/page/form">Penyewa</a></li>
+      <li><a href="/page/penyewa">Penyewa</a></li>
       <li><a href="/page/getFormTambahPenyewa">Tambah Penyewa</a></li>
+      <li>
+        <form action="/api/logout" method="GET" style="margin: 0;">
+          <button type="submit" class="btn-logout">Logout</button>
+        </form>
+      </li>
     </ul>
   </nav>
 

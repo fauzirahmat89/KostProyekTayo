@@ -10,6 +10,9 @@ const app = express();
 // DB Connect
 connectDB();
 
+//nodemailer
+require('./config/mailer'); // otomatis jalan
+
 // Middleware
 app.use(cors());
 app.use(express.json());

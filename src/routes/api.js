@@ -21,6 +21,11 @@ router.post("/LoginAdmin",async (req, res) => {
     }
 });
 
+router.get("/logout", (req, res) => {
+  res.clearCookie("token"); // hapus cookie token
+  res.redirect("/page/LoginAdmin"); // arahkan ke login page
+});
+
 // Tambah penyewa baru
 router.post('/penyewa', auth, async (req, res) => {
   try {
@@ -42,39 +47,53 @@ router.post('/penyewa', auth, async (req, res) => {
 });
 
 // Update penyewa berdasarkan ID
-router.put('/penyewa', auth, async (req, res) => {
-  try {
-    const id  = req.body.id;
+  router.put('/penyewa/:id', auth, async (req, res) => {
+    try {
+      const { id } = req.params;
 
-    const updateData = {
-      nama: req.body.nama,
-      gmail: req.body.gmail,
-      noTelp: req.body.noTelp,
-      tanggalSewa: req.body.tanggalSewa || Date.now(), // kalau kosong, isi tanggal sekarang
-      status: req.body.status,
-    };
+      const updateData = {
+        nama: req.body.nama,
+        gmail: req.body.gmail,
+        noTelp: req.body.noTelp,
+        tanggalSewa: req.body.tanggalSewa,
+        status: req.body.status,
+      };
 
-    const updated = await Penyewa.findByIdAndUpdate(
-      id,
-      updateData,
-      { new: true, runValidators: true } // new = return data terbaru, runValidators = cek schema
-    );
+      const updated = await Penyewa.findByIdAndUpdate(
+        id,
+        updateData,
+        { new: true, runValidators: true }
+      );
 
-    if (!updated) {
-      return res.status(404).json({ message: 'Penyewa tidak ditemukan' });
+      if (!updated) {
+        return res.status(404).json({ message: 'Penyewa tidak ditemukan' });
+      }
+
+      res.json(updated);
+    } catch (error) {
+      res.status(400).json({ message: error.message });
     }
+  });
 
-    res.json(updated);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
 
 // Ambil semua penyewa
 router.get('/penyewa', auth, async (req, res) => {
   try {
     const data = await Penyewa.find();
     res.json(data);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+router.post('/penyewa/delete', auth, async (req, res) => {
+  try {
+    const id = req.body.id;
+    const data = await Penyewa.findByIdAndDelete(id);
+    if (!data) {
+      return res.status(404).json({ message: "Data tidak ditemukan" });
+    }
+    res.redirect('/page/penyewa');
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

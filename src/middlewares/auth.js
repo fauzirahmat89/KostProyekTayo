@@ -4,7 +4,8 @@ const jwt = require("jsonwebtoken");
 function auth(req, res, next) {
   const token = req.cookies.authcookie;
   if (!token) {
-    return res.status(401).send("Unauthorized: Token tidak ditemukan");
+    return res.redirect('/page/LoginAdmin');
+
   }
 
   try {

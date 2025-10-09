@@ -13,7 +13,6 @@
       color: #fff;
     }
 
-    /* Navbar */
     nav {
       display: flex;
       justify-content: space-between;
@@ -47,7 +46,6 @@
       color: #00f7ff;
     }
 
-    /* Container */
     .container {
       padding: 2rem;
       display: grid;
@@ -55,14 +53,11 @@
       gap: 2rem;
     }
 
-    /* Card */
     .card {
       background: rgba(255, 255, 255, 0.1);
       border-radius: 20px;
       padding: 1.5rem;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-      transform-style: preserve-3d;
-      perspective: 1000px;
       transition: transform 0.4s, box-shadow 0.4s;
     }
     .card:hover {
@@ -92,19 +87,83 @@
       background: #ff1744;
       color: #fff;
     }
+
+    .btn-edit {
+      margin-top: 1rem;
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #00f7ff, #0078ff);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-edit:hover {
+      background: linear-gradient(90deg, #0078ff, #00f7ff);
+      transform: scale(1.05);
+    }
+    .btn-logout {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, #ff1744, #ff5252);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-logout:hover {
+    background: linear-gradient(90deg, #ff5252, #ff1744);
+    transform: scale(1.05);
+  }
+  .btn-delete {
+    display: inline;
+    margin-top: 0.5rem;
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, #ff1744, #ff5252);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-delete:hover {
+    background: linear-gradient(90deg, #ff5252, #ff1744);
+    transform: scale(1.05);
+  }
+  .card-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-actions form {
+    margin: 0;
+  }
+
+
   </style>
 </head>
 <body>
-  <!-- Navbar -->
   <nav>
     <h1>Sewa Management</h1>
     <ul>
-      <li><a href="/page/form">Penyewa</a></li>
+      <li><a href="/page/penyewa">Penyewa</a></li>
       <li><a href="/page/getFormTambahPenyewa">Tambah Penyewa</a></li>
+      <li>
+        <form action="/api/logout" method="GET" style="margin: 0;">
+          <button type="submit" class="btn-logout">Logout</button>
+        </form>
+      </li>
     </ul>
   </nav>
 
-  <!-- Penyewa Cards -->
   <div class="container">
     <% if (penyewas && penyewas.length > 0) { %>
       <% penyewas.forEach(p => { %>
@@ -116,6 +175,22 @@
           <span class="status <%= p.status === 'menyewa' ? 'menyewa' : 'berhenti' %>">
             <%= p.status %>
           </span>
+          
+           <!-- Container tombol -->
+          <div class="card-actions">
+            <!-- Tombol Edit -->
+            <form method="get" action="/page/getFormEditPenyewa">
+              <input type="hidden" name="id" value="<%= p._id %>">
+              <button type="submit" class="btn-edit">✏️ Edit</button>
+            </form>
+
+            <!-- Tombol Delete -->
+            <form method="post" action="/api/penyewa/delete" onsubmit="return confirm('Yakin mau hapus data ini?')">
+              <input type="hidden" name="id" value="<%= p._id %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="btn-delete">🗑️ Delete</button>
+            </form>
+          </div>
         </div>
       <% }) %>
     <% } else { %>
@@ -124,3 +199,4 @@
   </div>
 </body>
 </html>
+
