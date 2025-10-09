@@ -1,6 +1,7 @@
 const express = require("express");
 const multer = require("multer");
 const auth = require("../middlewares/auth");
+const Penyewa = require('../models/Penyewa');
 
 const router = express.Router();
 const upload = multer({ dest: "uploads/" });
@@ -14,8 +15,17 @@ router.get("/LoginAdmin",(req, res) => {
   res.render("login");
 });
 
-router.get("/form", auth,(req, res) => {
-  res.render("admin/formPengisianJadwal", { user: req.user });
+router.get("/form", async (req, res) => {
+  try {
+    const penyewas = await Penyewa.find();
+    res.render('admin/formPengisianJadwal', { title: 'Daftar Penyewa', penyewas });
+  } catch (err) {
+    res.status(500).send(err.message);
+  }
+});
+
+router.get('/getFormTambahPenyewa', (req, res) => {
+  res.render('admin/tambahPenyewa', { title: 'Tambah Penyewa' });
 });
 
 module.exports = router;
