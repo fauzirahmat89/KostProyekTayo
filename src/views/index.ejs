@@ -1,10 +1,416 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title><%= title %></title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>MAT Kost Rungkut Surabaya | Kost AC, WiFi, Parkir, Kamar Mandi Dalam</title>
+  <meta name="description" content="MAT Kost di Rungkut, Surabaya. Kamar mandi dalam, AC, WiFi, parkir mobil & motor, CCTV, dapur umum. Lokasi: JL Tambak Medokan Ayu No.124. Harga Rp1.300.000/bulan." />
+  <meta name="keywords" content="kost rungkut, kost surabaya, kost kamar mandi dalam, kost AC, kos putra putri rungkut" />
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="MAT Kost">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAT Kost Rungkut Surabaya">
+  <meta property="og:description" content="Kost nyaman di Rungkut Surabaya. AC, WiFi, Kamar Mandi Dalam, Parkir Mobil & Motor, CCTV. Harga Rp1.300.000/bulan.">
+  <meta property="og:image" content="/img/LogoMatKost.jpeg">
+  <meta property="og:url" content="https://example.com/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MAT Kost Rungkut Surabaya">
+  <meta name="twitter:description" content="AC, WiFi, Kamar Mandi Dalam, Parkir, CCTV. Rp1,3jt/bulan.">
+  <meta name="twitter:image" content="/img/LogoMatKost.jpeg">
+
+  <link rel="canonical" href="https://example.com/">
+  <link rel="icon" href="/img/LogoMatKost.jpeg">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== THEME TOKENS ===== */
+    :root{
+      --brand:#c24b3d;
+
+      /* Dark (default) */
+      --bg:#0b0d12;
+      --text:#e5e7eb;
+      --subtext:#cbd5e1;
+
+      --card:#11131a;
+      --border-muted:rgba(255,255,255,.08);
+      --border-strong:rgba(255,255,255,.14);
+      --nav-bg:linear-gradient( to right, rgba(15,15,20,.78), rgba(20,20,28,.72) );
+      --section-grad:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      --badge-bg:rgba(255,255,255,.06);
+
+      /* Mobile dropdown tokens */
+      --menu-bg-mobile: linear-gradient(180deg, rgba(15,15,20,.95), rgba(20,20,28,.92));
+      --menu-link-mobile:#e5e7eb;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;
+      font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .muted{color:var(--subtext)}
+
+    /* NAVBAR */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:var(--nav-bg);
+      border-bottom:1px solid var(--border-muted);
+    }
+    .container{max-width:1200px;margin-inline:auto;padding:0 20px}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:10px;align-items:center}
+    .brand img{width:36px;height:36px;object-fit:cover;border-radius:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+    .brand b{font-size:20px;letter-spacing:.5px}
+    .menu{display:flex;gap:20px;align-items:center}
+    .menu a{color:var(--subtext);font-weight:600}
+    .cta-btn{background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;box-shadow:0 8px 30px rgba(194,75,61,.35)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-strong);padding:10px 12px;border-radius:10px;background:transparent;color:var(--text);font-weight:600}
+    .burger{display:none}
+
+    /* HERO */
+    .hero{position:relative;overflow:hidden}
+    .floating{position:absolute;inset:auto -10% -30% -10%;height:60vh;z-index:-1;background:radial-gradient(60% 60% at 50% 50%, rgba(194,75,61,.14), transparent 70%);filter:blur(60px);}
+    .hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;min-height:72vh;padding:48px 0;}
+    .hero h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:0 0 12px;font-weight:800}
+    .hero p{color:var(--subtext);max-width:60ch;margin:0 0 18px}
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn.primary{background:var(--brand);border-color:transparent;color:#fff;font-weight:700}
+    .btn.outline{background:transparent}
+
+    /* 3D Card */
+    .card3d{perspective:1000px;}
+    .card3d-inner{transform-style:preserve-3d;transition:transform .4s ease, box-shadow .4s ease;border-radius:18px;overflow:hidden;background:radial-gradient(1200px 800px at -10% -20%, #1b1e28 0%, #0e1118 60%);border:1px solid var(--border-muted);box-shadow:0 30px 60px rgba(0,0,0,.45), inset 0 0 80px rgba(255,255,255,.03);}
+    .card3d-inner:hover{box-shadow:0 40px 80px rgba(0,0,0,.55)}
+    .hero-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+    .hero-gallery img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--border-muted)}
+
+    /* BADGES */
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 20px}
+    .badge{background:var(--badge-bg);border:1px solid var(--border-muted);padding:8px 12px;border-radius:999px;color:var(--text);font-weight:600}
+
+    /* SECTION */
+    section{padding:54px 0}
+    h2{font-size:clamp(22px,3vw,32px);margin:0 0 18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:var(--section-grad);border:1px solid var(--border-muted);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:flex-start}
+    .feature b{display:block;margin-bottom:6px}
+    .price{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+    .price .big{font-size:36px;font-weight:800}
+    .price small{color:var(--subtext)}
+
+    /* Gallery cards */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gcard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border-muted);transform:translateZ(0);transition:transform .25s ease, box-shadow .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .gcard:hover{transform:translateY(-6px) rotateX(2deg) rotateY(-2deg);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+    .gcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6));font-weight:600;color:var(--text)}
+
+    /* MAP */
+    .map-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--border-muted)}
+    .map{width:100%;height:380px;border:0;display:block}
+
+    /* FOOTER */
+    footer{background:#0b0d12;border-top:1px solid var(--border-muted);padding:32px 0;color:var(--subtext)}
+    .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+    .copyright{margin-top:16px;color:var(--subtext);font-size:14px}
+
+    /* Mobile dropdown menu */
+    @media (max-width: 960px){
+      .hero-wrap{grid-template-columns:1fr;min-height:unset;padding:28px 0}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .menu{display:none}
+      .burger{display:block}
+
+      .menu.open{
+        display:flex;
+        position:absolute;
+        top:64px; left:0; right:0;
+        flex-direction:column; gap:12px;
+        padding:16px 20px;
+        background: var(--menu-bg-mobile);      /* follow theme */
+        border-bottom:1px solid var(--border-muted);
+      }
+      .menu.open a{
+        padding:8px 6px;
+        color: var(--menu-link-mobile);         /* follow theme */
+      }
+    }
+    @media (max-width: 640px){
+      .gallery{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .nav-inner{height:58px}
+    }
+
+    /* ===== Light theme overrides ===== */
+    body.theme-light{
+      --bg:#ffffff;
+      --text:#111827;
+      --subtext:#374151;
+
+      --border-muted:rgba(0,0,0,.08);
+      --border-strong:rgba(0,0,0,.12);
+      --nav-bg:linear-gradient( to right, rgba(255,255,255,.9), rgba(255,255,255,.9) );
+      --section-grad:linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,.015));
+      --badge-bg:rgba(0,0,0,.04);
+
+      /* mobile dropdown on light */
+      --menu-bg-mobile: rgba(255,255,255,.98);
+      --menu-link-mobile:#1f2937;
+    }
+    body.theme-light footer{background:#f9fafb;color:var(--subtext);border-top:1px solid var(--border-muted)}
+    body.theme-light .gcard{box-shadow:0 10px 28px rgba(0,0,0,.12)}
+  </style>
+
+  <!-- JSON-LD Schema.org (LodgingBusiness) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "MAT Kost",
+    "image": ["/img/cover-mat-kost.jpg"],
+    "logo": "/img/LogoMatKost.jpeg",
+    "priceRange": "Rp1.300.000/bulan",
+    "telephone": "<%= phone || '+62 821-4265-xxxx' %>",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "JL Tambak Medokan Ayu No 124, RT 10 RW 02, Medokan Ayu, Rungkut",
+      "addressLocality": "Surabaya",
+      "postalCode": "60295",
+      "addressCountry": "ID"
+    },
+    "amenityFeature": [
+      {"@type":"LocationFeatureSpecification","name":"AC","value":true},
+      {"@type":"LocationFeatureSpecification","name":"WiFi","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Kamar mandi dalam","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Parkir mobil","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Parkir motor","value":true},
+      {"@type":"LocationFeatureSpecification","name":"CCTV","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Dapur umum","value":true}
+    ],
+    "url": "https://example.com/",
+    "hasMap": "https://goo.gl/maps/VE6JAEvZq99Kv6KQA"
+  }
+  </script>
 </head>
+
 <body>
-  <h1><%= title %></h1>
-  
+  <!-- NAV -->
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="/img/LogoMatKost.jpeg" alt="Logo MAT Kost">
+        <b>MAT Kost</b>
+      </a>
+
+      <div class="menu" role="menubar">
+        <a href="#fasilitas" role="menuitem">Fasilitas</a>
+        <a href="#galeri" role="menuitem">Galeri</a>
+        <a href="#lokasi" role="menuitem">Lokasi</a>
+        <a href="#kontak" role="menuitem">Kontak</a>
+        <a class="cta-btn" href="https://wa.me/<%= (phone || '+6282142650000').replace(/\D/g,'') %>?text=Halo%20saya%20ingin%20tanya%20kamar" aria-label="Chat WhatsApp">Cek Kamar</a>
+        <button id="themeToggle" class="btn" aria-label="Ganti tema">Tema</button>
+      </div>
+
+      <button class="burger btn" aria-label="Buka menu" onclick="document.querySelector('.menu').classList.toggle('open')">
+        Menu
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="floating" aria-hidden="true"></div>
+    <div class="container hero-wrap">
+      <div>
+        <div class="badges">
+          <span class="badge">Rungkut • Surabaya</span>
+          <span class="badge">Kamar Mandi Dalam</span>
+          <span class="badge">Parkir Mobil & Motor</span>
+        </div>
+        <h1>Kost Nyaman & Bersih di Rungkut Surabaya</h1>
+        <p>Nikmati hunian tenang dengan <b>AC</b>, <b>WiFi kencang</b>, <b>CCTV</b>, dan <b>dapur umum</b>. Lokasi strategis di <i>JL Tambak Medokan Ayu No.124</i>, cocok untuk karyawan maupun mahasiswa.</p>
+        <div class="price" aria-label="Harga kamar">
+          <span class="big">Rp1.300.000</span><small>/bulan</small>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn primary" href="tel:<%= phone || '+62 821-4265-xxxx' %>">Telepon Kami</a>
+          <a class="btn outline" href="https://wa.me/<%= (phone || '+6282142650000').replace(/\D/g,'') %>?text=Halo%20saya%20ingin%20tanya%20kamar">Chat WhatsApp</a>
+          <a class="btn outline" href="#lokasi">Lihat Lokasi</a>
+        </div>
+      </div>
+
+      <div class="card3d" aria-hidden="true">
+        <div class="card3d-inner" id="tilt-card">
+          <div class="hero-gallery">
+            <img loading="lazy" src="/img/GedungDepan.jpeg" alt="Tampak depan MAT Kost">
+            <img loading="lazy" src="/img/Koridor.jpeg" alt="Koridor bersih dan terang">
+            <img loading="lazy" src="/img/KamarAC.jpeg" alt="Kamar ber-AC dengan kasur nyaman">
+            <img loading="lazy" src="/img/Kitchen.jpeg" alt="Dapur umum untuk penghuni">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FASILITAS -->
+  <section id="fasilitas">
+    <div class="container">
+      <h2>Fasilitas Lengkap</h2>
+      <p class="muted">Semua kamar dan area bersama dirancang untuk kenyamanan & keamanan penghuni.</p>
+      <div class="grid-3" role="list">
+        <div class="feature" role="listitem"><span>❄️</span><div><b>AC</b><span class="muted">Kamar sejuk & nyaman</span></div></div>
+        <div class="feature" role="listitem"><span>📶</span><div><b>WiFi</b><span class="muted">Stabil untuk kerja/streaming</span></div></div>
+        <div class="feature" role="listitem"><span>🧼</span><div><b>Kamar Mandi Dalam</b><span class="muted">Privasi lebih nyaman</span></div></div>
+        <div class="feature" role="listitem"><span>🚗</span><div><b>Parkir Mobil</b><span class="muted">Area luas</span></div></div>
+        <div class="feature" role="listitem"><span>🛵</span><div><b>Parkir Motor</b><span class="muted">Aman & rapi</span></div></div>
+        <div class="feature" role="listitem"><span>🎥</span><div><b>CCTV</b><span class="muted">Pengawasan 24 jam</span></div></div>
+        <div class="feature" role="listitem"><span>🍳</span><div><b>Dapur Umum</b><span class="muted">Lengkap & bersih</span></div></div>
+        <div class="feature" role="listitem"><span>🧳</span><div><b>Lemari</b><span class="muted">Setiap kamar disediakan</span></div></div>
+        <div class="feature" role="listitem"><span>💧</span><div><b>Air PDAM</b><span class="muted">Gratis untuk penghuni</span></div></div>
+        <div class="feature" role="listitem"><span>⚡</span><div><b>Listrik Token</b><span class="muted">Kontrol pemakaian sendiri</span></div></div>
+        <div class="feature" role="listitem"><span>🚻</span><div><b>Toilet Umum</b><span class="muted">Tambahan di area bersama</span></div></div>
+        <div class="feature" role="listitem"><span>💰</span><div><b>Harga</b><span class="muted">Rp1.300.000/bulan</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" aria-label="Galeri foto MAT Kost">
+    <div class="container">
+      <h2>Galeri</h2>
+      <div class="gallery">
+        <figure class="gcard"><img loading="lazy" src="/img/ParkirDalam.jpeg" alt="Area parkir mobil dan motor"><figcaption>Area Parkir</figcaption></figure>
+        <figure class="gcard"><img loading="lazy" src="/img/KamarMandiDalam.jpeg" alt="Kamar mandi dalam bersih"><figcaption>Kamar Mandi Dalam</figcaption></figure>
+        <figure class="gcard"><img loading="lazy" src="/img/JendelaLobby.jpeg" alt="Jendela lobby dengan pencahayaan alami"><figcaption>Pencahayaan Alami</figcaption></figure>
+        <figure class="gcard"><img loading="lazy" src="/img/Kitchen.jpeg" alt="Dapur umum bersama"><figcaption>Dapur Umum</figcaption></figure>
+        <figure class="gcard"><img loading="lazy" src="/img/Koridor.jpeg" alt="Koridor hunian bersih"><figcaption>Koridor</figcaption></figure>
+        <figure class="gcard"><img loading="lazy" src="/img/GedungDepan.jpeg" alt="Tampak depan gedung kos"><figcaption>Tampak Depan</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOKASI / MAP -->
+  <section id="lokasi" aria-label="Lokasi MAT Kost">
+    <div class="container">
+      <h2>Lokasi & Akses</h2>
+      <p class="muted" style="margin-bottom:10px">
+        JL Tambak Medokan Ayu No 124, RT 10 RW 02, Medokan Ayu, Rungkut, Surabaya 60295.
+      </p>
+      <div class="map-wrap">
+        <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?&q=JL%20Tambak%20Medokan%20Ayu%20No%20124%2C%20RT%2010%20RW%2002%2C%20Medokan%20Ayu%2C%20Rungkut%2C%20Surabaya%2060295&output=embed">
+        </iframe>
+      </div>
+      <p style="margin-top:10px">
+        <a class="btn outline" href="https://goo.gl/maps/VE6JAEvZq99Kv6KQA" target="_blank" rel="nofollow noopener">Buka di Google Maps</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ (SEO) -->
+  <section aria-label="Pertanyaan umum">
+    <div class="container">
+      <h2>Pertanyaan Umum</h2>
+      <details>
+        <summary>Apakah tersedia kamar mandi dalam?</summary>
+        <p>Ya, mayoritas kamar dilengkapi kamar mandi dalam yang bersih.</p>
+      </details>
+      <details>
+        <summary>Berapa harga sewanya?</summary>
+        <p>Rp1.300.000 per bulan. Hubungi kami untuk ketersediaan kamar terbaru.</p>
+      </details>
+      <details>
+        <summary>Apakah ada parkir mobil dan motor?</summary>
+        <p>Ya, tersedia area parkir mobil dan motor yang luas serta terpantau CCTV.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="kontak">
+    <div class="container">
+      <div class="fgrid">
+        <div>
+          <div class="brand" style="margin-bottom:8px">
+            <img src="/img/LogoMatKost.jpeg" alt="Logo MAT Kost"><b>MAT Kost</b>
+          </div>
+          <p class="muted">Kost nyaman & bersih di Rungkut, Surabaya. Dekat fasilitas umum, akses mudah.</p>
+        </div>
+        <div>
+          <b>Navigasi</b>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+            <a href="#fasilitas">Fasilitas</a>
+            <a href="#galeri">Galeri</a>
+            <a href="#lokasi">Lokasi</a>
+            <a href="#kontak">Kontak</a>
+          </div>
+        </div>
+        <div>
+          <b>Kontak</b>
+          <div style="margin-top:8px">
+            <div>Telp: <a href="tel:<%= phone || '+62 821-4265-xxxx' %>"><%= phone || '+62 821-4265-xxxx' %></a></div>
+            <div>WhatsApp: <a href="https://wa.me/<%= (phone || '+6282142650000').replace(/\D/g,'') %>">Chat sekarang</a></div>
+            <div>Alamat: JL Tambak Medokan Ayu No 124, Rungkut, Surabaya</div>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">© <%= new Date().getFullYear() %> MAT Kost • All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    // 3D tilt
+    (function(){
+      const c = document.getElementById('tilt-card'); if(!c) return;
+      const rect = () => c.getBoundingClientRect();
+      c.addEventListener('mousemove', (e)=>{
+        const r = rect(), px = (e.clientX - r.left)/r.width - .5, py = (e.clientY - r.top)/r.height - .5;
+        c.style.transform = `rotateY(${px*10}deg) rotateX(${-py*10}deg) translateZ(0)`;
+      });
+      c.addEventListener('mouseleave', ()=> c.style.transform = 'rotateY(0) rotateX(0)');
+    })();
+
+    // Tutup dropdown saat klik link
+    document.addEventListener('click', (e)=>{
+      const menu = document.querySelector('.menu'); if(!menu) return;
+      if(e.target.closest('.menu a')) menu.classList.remove('open');
+    });
+
+    // Theme toggle (persist)
+    (function(){
+      const key='theme-matkost';
+      const saved = localStorage.getItem(key);
+      if(saved){ document.body.classList.toggle('theme-light', saved==='light'); }
+      const btn = document.getElementById('themeToggle');
+      if(btn){
+        btn.addEventListener('click', ()=>{
+          document.body.classList.toggle('theme-light');
+          localStorage.setItem(key, document.body.classList.contains('theme-light')?'light':'dark');
+        });
+      }
+    })();
+  </script>
+
+  <!-- FAQ JSON-LD -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Apakah tersedia kamar mandi dalam?","acceptedAnswer":{"@type":"Answer","text":"Ya, mayoritas kamar dilengkapi kamar mandi dalam yang bersih."}},
+    {"@type":"Question","name":"Berapa harga sewanya?","acceptedAnswer":{"@type":"Answer","text":"Rp1.300.000 per bulan. Hubungi kami untuk ketersediaan kamar terbaru."}},
+    {"@type":"Question","name":"Apakah ada parkir mobil dan motor?","acceptedAnswer":{"@type":"Answer","text":"Ya, tersedia area parkir mobil dan motor yang luas serta terpantau CCTV."}}
+  ]}
+  </script>
 </body>
 </html>
+

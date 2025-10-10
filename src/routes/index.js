@@ -7,7 +7,7 @@ const upload = multer({ dest: "uploads/" });
 
 // Homepage
 router.get("/", (req, res) => {
-  res.render("index", { title: "Express Init Project" });
+  res.render("index", { title: "Express Init Project", phone :"6282142650201" });
 });
 
 // Upload file
