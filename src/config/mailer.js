@@ -116,7 +116,7 @@ async function cekDanKirimEmail() {
 }
 
 // cron jam 20:33 WIB setiap hari
-cron.schedule("41 20 * * *", () => {
+cron.schedule("23 19 * * *", () => {
   console.log("Cek email reminder…");
   cekDanKirimEmail().catch(console.error);
 }, { timezone: "Asia/Jakarta" });
